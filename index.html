@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Feliz cumpleaños! Tienes un regalo</title>
+<meta name="description" content="Un regalo de cumpleaños: música, una felicitación y 20 poemas para leer y descargar.">
+<meta property="og:title" content="¡Feliz cumpleaños! Tienes un regalo">
+<meta property="og:description" content="Música, una felicitación y 20 poemas para leer y descargar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e3dac9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e3dac9'/%3E%3Cpath d='M62 18a34 34 0 1 0 22 52A28 28 0 0 1 62 18z' fill='%23241b20'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--hueso:#e3dac9;--papel:#ebe4d5;--tinta:#241b20;--guinda:#7a2434;--oro:#a98446;--linea:rgba(36,27,32,.45)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--tinta);
+  background:radial-gradient(ellipse 120% 80% at 50% 0%,#eee7d9 0%,var(--hueso) 50%,#d6cbb4 100%) fixed;
+  font-family:'Cormorant Garamond','Palatino Linotype','Book Antiqua',Georgia,serif;font-style:italic;font-weight:500;
+  font-size:clamp(19px,1.2vw + 14px,23px);line-height:1.55;overflow-x:hidden}
+.script{font-family:'Pinyon Script','Segoe Script','Brush Script MT',cursive;font-style:normal;font-weight:400;color:var(--guinda);line-height:1.1;margin:.1em 0}
+p:empty{display:none}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+
+/* fondo */
+.cielo{position:fixed;inset:0;z-index:0;pointer-events:none}
+.cielo svg{position:absolute;fill:var(--tinta);opacity:.0;animation:brilla 4s ease-in-out infinite}
+@keyframes brilla{0%,100%{opacity:.04;transform:scale(.8)}50%{opacity:.38;transform:scale(1.1)}}
+.tela{position:fixed;width:clamp(90px,18vw,150px);height:clamp(90px,18vw,150px);color:var(--tinta);opacity:.32;pointer-events:none;z-index:1}
+.tela.tl{top:0;left:0}
+.tela.br{bottom:0;right:0;transform:rotate(180deg)}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;padding:.5em 1.15em;border-radius:999px;
+  border:1.5px solid var(--guinda);color:var(--guinda);background:transparent;font:inherit;font-weight:700;line-height:1.2;
+  cursor:pointer;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:rgba(122,36,52,.1)}
+.btn.fill{background:var(--guinda);color:var(--hueso)}
+.btn.fill:hover{background:#5f1b29}
+.btn:active{transform:scale(.97)}
+.btn.grande{font-size:1.2em;padding:.65em 1.7em}
+.btn svg{width:1.1em;height:1.1em;fill:currentColor;flex:none}
+
+/* música */
+.musica{position:fixed;top:14px;right:14px;z-index:40;width:50px;height:50px;border-radius:50%;border:1.5px solid var(--guinda);
+  background:var(--hueso);color:var(--guinda);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 6px 16px -8px rgba(36,27,32,.6)}
+.musica svg{width:26px;height:26px}
+.musica .tacha{display:none}
+.musica[aria-pressed="false"] .tacha{display:block}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:24px;text-align:center;transition:opacity .8s ease,visibility .8s}
+.intro.fuera{opacity:0;visibility:hidden}
+.intro-contenido{max-width:720px;position:relative;z-index:2}
+.luna{width:clamp(96px,24vw,140px);height:auto;margin:0 auto 4px;display:block;animation:flota 6s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-8px)}}
+.intro h1{font-size:clamp(54px,14vw,100px)}
+.intro p{margin:.4em 0}
+.intro .btn{margin-top:20px}
+.hilo{position:absolute;top:0;left:max(8%,18px);z-index:2;animation:baja 2.6s cubic-bezier(.3,.7,.3,1) both,mece 5s ease-in-out 2.6s infinite;transform-origin:50% 0}
+.hilo svg{display:block;width:54px;height:auto}
+@keyframes baja{from{transform:translateY(-190px)}to{transform:translateY(0)}}
+@keyframes mece{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+
+/* principal */
+main{position:relative;z-index:2}
+.hero{padding:clamp(56px,9vw,96px) 20px 36px;text-align:center;max-width:880px;margin:0 auto}
+.hero h1{font-size:clamp(54px,13vw,104px);outline:none}
+.globos{width:min(250px,60vw);height:auto;display:block;margin:0 auto -6px}
+.para{margin:.2em 0;font-size:1.2em}
+.carta{max-width:660px;margin:28px auto 30px;padding:clamp(28px,6vw,54px);background:var(--papel);border:1.5px solid var(--tinta);outline:1px solid var(--tinta);outline-offset:-8px;
+  box-shadow:0 22px 44px -24px rgba(36,27,32,.6);text-align:center}
+.estrofa{margin:0 0 1.15em;text-wrap:balance}
+.estrofa.cierre{color:var(--guinda);font-weight:700;font-size:1.12em;margin-bottom:0}
+.firma{font-size:1.25em;margin:0 0 26px}
+.visible .hero>*{animation:sube .9s ease both}
+.visible .hero>*:nth-child(2){animation-delay:.12s}.visible .hero>*:nth-child(3){animation-delay:.24s}
+.visible .hero>*:nth-child(4){animation-delay:.36s}.visible .hero>*:nth-child(5){animation-delay:.48s}
+@keyframes sube{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.seccion{max-width:1120px;margin:0 auto;padding:36px 20px 40px;text-align:center;scroll-margin-top:10px}
+.seccion h2{font-size:clamp(46px,10vw,78px)}
+.sub{margin:0 auto 28px;max-width:34em;opacity:.9}
+.rejilla{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.tarjeta{display:flex;flex-direction:column;gap:6px;padding:24px 20px 20px;background:var(--papel);border:1.5px solid var(--linea);
+  outline:1px solid var(--linea);outline-offset:-6px;text-align:center;transition:transform .25s,box-shadow .25s}
+.tarjeta:hover{transform:translateY(-3px);box-shadow:0 16px 28px -18px rgba(36,27,32,.65)}
+.tarjeta.especial{border-color:var(--guinda);outline-color:var(--guinda)}
+.num{font-size:.8em;letter-spacing:.22em;color:var(--guinda);font-weight:700}
+.tarjeta h3{font-size:1.32em;margin:0;line-height:1.2;font-weight:700}
+.extracto{margin:0;font-size:.95em;opacity:.85;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acciones{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.acciones .btn{font-size:.9em}
+.todo{margin-top:34px}
+.pie{text-align:center;padding:10px 20px 60px;opacity:.85}
+
+/* lector */
+.visor{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:clamp(0px,3vw,28px);background:rgba(36,27,32,.74);height:100vh;height:100dvh}
+.visor.abierto{display:flex}
+.hoja{position:relative;width:min(660px,100%);max-height:100%;overflow:auto;background:var(--hueso);border:1.5px solid var(--tinta);
+  outline:1px solid var(--tinta);outline-offset:-8px;padding:clamp(58px,7vw,64px) clamp(22px,6vw,56px) 26px;text-align:center;overscroll-behavior:contain}
+.hoja h2{font-size:clamp(40px,9vw,60px);margin:0 0 .15em}
+.adorno{display:block;width:150px;height:14px;margin:0 auto 22px;color:var(--guinda)}
+.texto{font-size:clamp(19px,1.5vw + 14px,24px)}
+.cerrar{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);
+  font:inherit;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.pasos{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--linea)}
+.pasos .cuenta{opacity:.8;order:0}
+.pasos .btn{font-size:.9em}
+
+@media (max-width:480px){
+  .hero{padding-left:12px;padding-right:12px}
+  .carta{padding:26px 18px;font-size:17px}
+  .estrofa.cierre{font-size:1.08em}
+  .texto{font-size:17px}
+  .hoja{padding:60px 16px 22px}
+  .hoja h2{font-size:38px}
+}
+
+/* confeti */
+.conf{position:fixed;top:-24px;width:12px;height:12px;z-index:30;pointer-events:none;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:cae var(--t) linear forwards}
+@keyframes cae{to{transform:translate3d(var(--dx),112vh,0) rotate(720deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .cielo svg{opacity:.2}
+}
+</style>
+<noscript><style>#intro{display:none}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="telarana" viewBox="0 0 130 130"><path d="M0 0L124.0 0.0M0 0L117.9 38.3M0 0L100.3 72.9M0 0L72.9 100.3M0 0L38.3 117.9M0 0L0.0 124.0M28.0 0.0Q22.1 3.5 26.6 8.7M26.6 8.7Q20.0 10.2 22.7 16.5M22.7 16.5Q15.8 15.8 16.5 22.7M16.5 22.7Q10.2 20.0 8.7 26.6M8.7 26.6Q3.5 22.1 0.0 28.0M52.0 0.0Q41.1 6.5 49.5 16.1M49.5 16.1Q37.1 18.9 42.1 30.6M42.1 30.6Q29.4 29.4 30.6 42.1M30.6 42.1Q18.9 37.1 16.1 49.5M16.1 49.5Q6.5 41.1 0.0 52.0M76.0 0.0Q60.1 9.5 72.3 23.5M72.3 23.5Q54.2 27.6 61.5 44.7M61.5 44.7Q43.0 43.0 44.7 61.5M44.7 61.5Q27.6 54.2 23.5 72.3M23.5 72.3Q9.5 60.1 0.0 76.0M100.0 0.0Q79.0 12.5 95.1 30.9M95.1 30.9Q71.3 36.3 80.9 58.8M80.9 58.8Q56.6 56.6 58.8 80.9M58.8 80.9Q36.3 71.3 30.9 95.1M30.9 95.1Q12.5 79.0 0.0 100.0" fill="none" stroke="currentColor" stroke-width="1"/></symbol>
+    <symbol id="estrella" viewBox="-10 -10 20 20"><path d="M0-10L2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6z"/></symbol>
+  </defs>
+</svg>
+
+<div class="cielo" id="cielo" aria-hidden="true"></div>
+<svg class="tela tl" aria-hidden="true" focusable="false"><use href="#telarana"/></svg>
+<svg class="tela br" aria-hidden="true" focusable="false"><use href="#telarana"/></svg>
+
+<button class="musica" id="btnMusica" type="button" aria-pressed="true" aria-label="Silenciar la música" title="Música" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3v11.3A3.5 3.5 0 1 0 11 17.5V8.2l8-1.8v6.9A3.5 3.5 0 1 0 21 16.5V3z"/>
+  <path class="tacha" d="M3 3L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+</button>
+
+<section class="intro" id="intro" aria-label="Bienvenida">
+  <div class="hilo" aria-hidden="true">
+    <svg viewBox="0 0 54 190"><line x1="27" y1="0" x2="27" y2="132" stroke="#241b20" stroke-width="1.2"/>
+      <g fill="#241b20" stroke="#241b20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="27" cy="152" rx="10" ry="13" stroke="none"/><circle cx="27" cy="136" r="7" stroke="none"/>
+        <path d="M18 147L5 141 2 152M18 152L3 158 6 170M18 156L8 172 12 184M36 147L49 141 52 152M36 152L51 158 48 170M36 156L46 172 42 184" fill="none"/>
+      </g><circle cx="24" cy="135" r="1.5" fill="#e3dac9"/><circle cx="30" cy="135" r="1.5" fill="#e3dac9"/></svg>
+  </div>
+  <div class="intro-contenido">
+    <svg class="luna" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><mask id="mluna"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="42" r="33" fill="#000"/></mask></defs>
+      <circle cx="48" cy="52" r="36" fill="#241b20" mask="url(#mluna)"/>
+      <use href="#estrella" x="72" y="14" width="14" height="14" fill="#7a2434"/><use href="#estrella" x="82" y="58" width="9" height="9" fill="#241b20"/>
+    </svg>
+    <p class="para" id="paraIntro"></p>
+    <h1 class="script">Tienes un regalo</h1>
+    <p>Ábrelo con el volumen encendido: trae música, una felicitación y 20 poemas.</p>
+    <button class="btn fill grande" id="btnAbrir" type="button">Abrir mi regalo</button>
+  </div>
+</section>
+
+<noscript><p style="position:relative;z-index:20;text-align:center;padding:40px 20px">Para ver esta página activa JavaScript. También puedes <a href="poemas-cumpleanos.zip">descargar los 20 poemas (ZIP)</a>.</p></noscript>
+
+<main id="principal" hidden>
+  <header class="hero">
+    <svg class="globos" viewBox="0 0 200 135" aria-hidden="true">
+      <g fill="none" stroke="#241b20" stroke-width="1.2"><path d="M54 62C50 86 88 100 100 118"/><path d="M100 46C100 76 100 98 100 118"/><path d="M146 62C150 86 112 100 100 118"/></g>
+      <ellipse cx="54" cy="42" rx="19" ry="24" fill="#7a2434"/><ellipse cx="100" cy="26" rx="19" ry="24" fill="#241b20"/><ellipse cx="146" cy="42" rx="19" ry="24" fill="#7a2434"/>
+      <g fill="#e3dac9"><ellipse cx="46" cy="33" rx="3" ry="7"/><ellipse cx="92" cy="17" rx="3" ry="7"/><ellipse cx="138" cy="33" rx="3" ry="7"/></g>
+      <g fill="#241b20"><use href="#estrella" x="8" y="14" width="12" height="12"/><use href="#estrella" x="176" y="20" width="14" height="14" fill="#7a2434"/><use href="#estrella" x="170" y="86" width="8" height="8"/><use href="#estrella" x="20" y="84" width="8" height="8"/></g>
+    </svg>
+    <h1 class="script" id="tituloPrincipal" tabindex="-1">¡Feliz cumpleaños!</h1>
+    <p class="para" id="paraMain"></p>
+    <article class="carta" id="carta" aria-label="Felicitación de cumpleaños"></article>
+    <p class="firma" id="firma"></p>
+    <a class="btn fill grande" href="#poemas">Ver mis poemas</a>
+  </header>
+
+  <section class="seccion" id="poemas" aria-labelledby="hPoemas">
+    <h2 class="script" id="hPoemas">Tus poemas</h2>
+    <p class="sub">Toca uno para leerlo aquí mismo, o descárgalo en PDF para guardarlo.</p>
+    <ol class="rejilla" id="rejilla"></ol>
+    <div class="todo"><a class="btn fill grande" href="poemas-cumpleanos.zip" download="Poemas de cumpleaños.zip">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg>
+      Descargar los 20 poemas (ZIP)</a></div>
+  </section>
+
+  <footer class="pie"><p>Hecho con cariño, para ti.</p></footer>
+</main>
+
+<div class="visor" id="visor" aria-hidden="true">
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="vTitulo" id="hoja">
+    <button class="cerrar" id="vCerrar" type="button" aria-label="Cerrar">&times;</button>
+    <h2 class="script" id="vTitulo"></h2>
+    <svg class="adorno" viewBox="0 0 150 14" aria-hidden="true"><path d="M0 7H62M88 7H150" stroke="currentColor" stroke-width="1" fill="none"/><path d="M75 1L81 7 75 13 69 7z" fill="currentColor"/></svg>
+    <div class="texto" id="vTexto"></div>
+    <div class="pasos">
+      <button class="btn" id="vPrev" type="button">&#8249; Anterior</button>
+      <span class="cuenta" id="vCuenta"></span>
+      <button class="btn" id="vNext" type="button">Siguiente &#8250;</button>
+    </div>
+    <div class="pasos" style="border:0;margin-top:6px;padding-top:0;justify-content:center">
+      <a class="btn fill" id="vPdf" href="#" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6V3zM5 19h14v2H5z"/></svg>
+        Descargar PDF</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ====== PERSONALIZA AQUÍ (opcional) ======
+   para:  nombre de quien recibe el regalo, por ejemplo "Ana"  -> muestra "Para Ana"
+   firma: tu nombre, por ejemplo "Luis"                        -> muestra "Con cariño, Luis"      */
+var CONFIG = { para: "", firma: "" };
+/* ========================================= */
+
+var POEMAS = [{"n": "01", "titulo": "Te dibujé en la luna", "estrofas": [["Con carbón de estrella apagada", "te dibujé sobre la luna:", "dos ojos grandes de insomnio", "y una sonrisa de fortuna."], ["Los lobos aullaron de envidia,", "los búhos pidieron un retrato,", "y la luna, que es muy presumida,", "se sintió un simple borrador barato."], ["Desde entonces, si me ves de noche", "con la cabeza hacia el cielo,", "no cuento estrellas ni sombras:", "te estoy mirando a ti, mi consuelo."]], "pdf": "pdf/01-te-dibuje-en-la-luna.pdf", "descarga": "01 - Te dibujé en la luna.pdf"}, {"n": "02", "titulo": "Mi corazón de calabaza", "estrofas": [["Dicen que mi corazón es una calabaza", "vacía, con una vela y un gesto torcido;", "pero se enciende cuando apareces", "y alumbra todo el camino perdido."], ["Tiene dientes de risa, ojos de rendija", "y un hueco justo de tu tamaño;", "por eso no entra nadie más,", "aunque llamen mil veces, año tras año."], ["Si algún día se apaga la vela,", "no lo tomes por tristeza:", "es que cerré los ojos un momento", "para soñar con tu belleza."], ["Y la vuelves a encender con un beso,", "con el fuego que guardas en la mano;", "que esta calabaza, tan rara y tan hueca,", "solo ilumina cuando tú la tocas despacio."]], "pdf": "pdf/02-mi-corazon-de-calabaza.pdf", "descarga": "02 - Mi corazón de calabaza.pdf"}, {"n": "03", "titulo": "Tus manos, mis tijeras", "estrofas": [["Yo tengo tijeras donde otros tienen manos", "y miedo de todo lo que quiero;", "por eso te quiero mirando de lejos", "y te acaricio con el pensamiento entero."], ["Pero tú, sin miedo, sin guantes, sin prisa,", "pusiste tu mano sobre mi acero,", "y en vez de cortarte, el metal tembló", "y se volvió suave como un invierno."], ["Hoy corto setos, hielos, silencios,", "y con la nieve que cae te hago un vestido;", "porque aprendí contigo que el filo", "también puede ser un cariño escondido."], ["Gracias por tomarme de la mano", "sin pedir que sea de otra manera;", "quien tiene tijeras en vez de dedos", "también sabe amar de veras."]], "pdf": "pdf/03-tus-manos-mis-tijeras.pdf", "descarga": "03 - Tus manos, mis tijeras.pdf"}, {"n": "04", "titulo": "La novia de la niebla", "estrofas": [["Te esperé bajo el roble, entre raíces,", "con un velo hecho de niebla y de luna;", "no tenía anillo, ni flores, ni iglesia,", "solo una promesa y duda ninguna."], ["Si el amor es lo que late en el pecho,", "yo no tengo pulso, pero tengo un son:", "bailo contigo, a oscuras, sin música,", "al compás de tu corazón."], ["Que la muerte nos separe, dicen,", "pero a mí ya me separó una vez;", "y volví, entre raíces y lunas,", "solo porque me prometiste volver."], ["Así que dame la mano, que el vals empieza,", "y no importa si el mundo es de aquí o de allá:", "donde bailes tú, aunque sea bajo tierra,", "ahí es mi casa, y ahí me voy a quedar."]], "pdf": "pdf/04-la-novia-de-la-niebla.pdf", "descarga": "04 - La novia de la niebla.pdf"}, {"n": "05", "titulo": "Pastel de medianoche", "estrofas": [["Horneé un pastel con tres pisos de sombra", "y una cereza roja en la cima;", "lo adorné con merengue de luna", "y una promesa escondida encima."], ["Lo puse en la mesa, junto a tu silla,", "con dos tenedores torcidos y una vela;", "tú llegaste tarde, con frío y con lluvia,", "y se encendió la casa entera."], ["No importa que el pastel saliera ladeado", "ni que el merengue parezca un fantasma:", "lo importante es la mesa, tu risa", "y esta noche que nos abraza."], ["Partí el primer trozo para ti, sin dudarlo;", "el segundo, también; el tercero, ya veré;", "cuando el amor es de chocolate amargo,", "con dos tenedores se come bien."]], "pdf": "pdf/05-pastel-de-medianoche.pdf", "descarga": "05 - Pastel de medianoche.pdf"}, {"n": "06", "titulo": "La casa que te esperaba", "estrofas": [["En lo alto de la colina había una casa", "con las ventanas apagadas y el techo torcido;", "decían que nadie podría habitarla", "y que el viento la había vencido."], ["Pero llegaste con una maleta de risas", "y un martillo de ternura;", "arreglaste los peldaños que crujían", "y le diste a la casa una luz más pura."], ["Ahora el desván huele a canela,", "los fantasmas te saludan al pasar,", "y la casa, que antes era miedo,", "aprendió por fin a abrazar."], ["Dicen que las casas no sienten,", "pero esta, cuando te ve entrar,", "enciende todas sus velas", "y empieza, en silencio, a cantar."]], "pdf": "pdf/06-la-casa-que-te-esperaba.pdf", "descarga": "06 - La casa que te esperaba.pdf"}, {"n": "07", "titulo": "Hilo rojo", "estrofas": [["Tengo un hilo rojo atado al meñique", "que se pierde entre la niebla y el mar;", "dicen que, si tiras de él con cariño,", "al otro lado alguien va a tirar."], ["Yo tiré una noche de tormenta,", "con los dedos temblando de frío;", "y al otro lado, sin prisa, sin pausa,", "alguien tiró hacia mí con cariño."], ["Nos cosimos a puntadas torcidas,", "a remiendos, a risas, a cuentos;", "y aunque el hilo se enreda a veces,", "nunca se ha roto: es de sentimiento."], ["Y si un día me pierdo en el bosque,", "sin luna, sin mapa, sin voz,", "seguiré el hilo rojo con los ojos cerrados", "hasta encontrar tu corazón."]], "pdf": "pdf/07-hilo-rojo.pdf", "descarga": "07 - Hilo rojo.pdf"}, {"n": "08", "titulo": "Un fantasma enamorado", "estrofas": [["Soy un fantasma flaco y de sábana corta", "que arrastraba cadenas sin saber sonreír;", "pero desde que te vi en la escalera", "ya sé dónde quiero vivir."], ["Atravieso paredes, puertas y años", "sin que nada me pueda frenar,", "pero tu risa es el único muro", "que no quiero atravesar."], ["No puedo abrazarte: soy aire y neblina,", "mis manos te cruzan sin dejar señal;", "pero si sientes un frío tan tierno,", "soy yo, que te quiero a mi manera espectral."], ["Quédate en la casa, deja la luz prendida,", "que yo me encargo de la oscuridad;", "seré tu fantasma, tu guardián, tu abrigo,", "por toda la eternidad."]], "pdf": "pdf/08-un-fantasma-enamorado.pdf", "descarga": "08 - Un fantasma enamorado.pdf"}, {"n": "09", "titulo": "Té para dos, con arañas", "estrofas": [["A las cinco en punto, mesa para dos,", "con tazas de luna y una tetera cantora;", "las arañas tejieron un mantel de encaje", "y el tiempo se sentó a mirarnos, sin hora."], ["Me sirves el té con el meñique estirado,", "yo te acerco el azúcar de estrella;", "y se nos va la tarde entre sorbos y risas,", "y la noche se acomoda en la mesa, sin queja."], ["La araña más vieja, de ocho guantes,", "alza su taza, solemne y sincera:", "«Brindo por quienes se miran así,", "que hacen de la noche una primavera»."], ["Que nunca se enfríe el té de la tarde,", "ni falte una silla, ni falte una mesa;", "si el amor es un té a la hora justa,", "contigo la tarde nunca cesa."]], "pdf": "pdf/09-te-para-dos-con-aranas.pdf", "descarga": "09 - Té para dos, con arañas.pdf"}, {"n": "10", "titulo": "Colección de sombras", "estrofas": [["Colecciono sombras en frascos de vidrio:", "la del gato, la del faro, la del tren;", "pero la más rara, la más preciosa,", "es la nuestra, cuando caminamos también."], ["A mediodía, tu sombra y la mía", "se hacen una sola en el suelo;", "y por un momento no sé cuál es cuál,", "ni dónde termino ni dónde empiezas, mi cielo."], ["De noche se escapan, se toman las manos,", "bailan sobre el muro con la luz de un farol;", "y cuando amanece vuelven a casa", "como si nada, con olor a sol."], ["Si algún día me falta tu voz o tu risa,", "abriré uno por uno mis frascos de cristal,", "y encontraré tu sombra durmiendo en el fondo,", "dibujada con tinta de luz, sin final."]], "pdf": "pdf/10-coleccion-de-sombras.pdf", "descarga": "10 - Colección de sombras.pdf"}, {"n": "11", "titulo": "El murciélago y la luna", "estrofas": [["Soy un murciélago pequeño y miedoso", "que se enamoró de la luna;", "cada noche vuelo más alto", "para rozar su cara de espuma."], ["La luna me mira, callada y redonda,", "y a veces me presta un poco de luz,", "para que no choque con las campanas", "ni me pierda entre el humo y la cruz."], ["Y una noche —no sé cómo ocurrió—", "la luna se inclinó y me dijo al oído:", "«No hace falta que alcances mi cielo,", "si en tu pecho también hay un nido»."], ["Ahora duermo de cabeza, feliz,", "bajo la luna, que me cuida;", "y sé que el amor, aunque sea de lejos,", "también es una forma de estar en la vida."]], "pdf": "pdf/11-el-murcielago-y-la-luna.pdf", "descarga": "11 - El murciélago y la luna.pdf"}, {"n": "12", "titulo": "La vela que encendiste", "estrofas": [["Esta vela no la encendí yo:", "la encendió tu manera de mirarme;", "un fuego pequeño, torcido y valiente", "que no sabe, ni quiere, apagarse."], ["El viento le sopla con todos sus miedos,", "la lluvia le escupe su gris;", "pero la llama se inclina y se alza,", "porque sabe que tú estás aquí."], ["Por ti aprendí que las sombras", "son solo luz a la que le falta un lugar;", "y tú me lo diste, sin pedir nada,", "en un hueco pequeño de tu hogar."], ["Que arda mientras quede noche,", "que arda cuando yo no esté;", "y si un día se acaba la cera,", "con tu recuerdo la encenderé."]], "pdf": "pdf/12-la-vela-que-encendiste.pdf", "descarga": "12 - La vela que encendiste.pdf"}, {"n": "13", "titulo": "Vals de huesos", "estrofas": [["Tengo los huesos tan enamorados", "que suenan al verte llegar:", "una costilla toca un violín,", "la otra empieza a bailar."], ["Bailemos un vals sin carne ni prisa,", "sin miedo al qué dirán:", "que lo que queda, cuando todo cae,", "es lo que de veras se ama de más."], ["El cementerio entero nos aplaude,", "los grillos afinan su son,", "y la luna, de blanca y de vieja,", "se seca una lágrima de ilusión."], ["Y si un día mis huesos se cansan", "y ya no se escucha el compás,", "guárdame en tu pecho, bailando bajito,", "que contigo no termina jamás."]], "pdf": "pdf/13-vals-de-huesos.pdf", "descarga": "13 - Vals de huesos.pdf"}, {"n": "14", "titulo": "El gato que te eligió", "estrofas": [["Yo era un gato de rayas, callejero,", "de ojos de luna y de pocos amigos;", "no pedía caricias ni nombre ni casa,", "y dormía en tejados vecinos."], ["Pero un día pasaste, con tu abrigo gris,", "y me hablaste en voz muy baja;", "no me ofreciste jaulas ni cadenas,", "solo una puerta abierta y una taza."], ["Entré con sospecha, me quedé por la leche,", "pero me enamoré de tu manera de reír;", "ahora ronroneo si estás cerca", "y maúllo si tardas en venir."], ["Dicen que los gatos no saben querer,", "pero yo, con mis nueve vidas, me atrevo:", "las gasto contigo, una por una,", "y en cada una te elijo de nuevo."]], "pdf": "pdf/14-el-gato-que-te-eligio.pdf", "descarga": "14 - El gato que te eligió.pdf"}, {"n": "15", "titulo": "Carta de amor desde el cementerio", "estrofas": [["Amor mío (si aún me lees):", "te escribo desde la tercera lápida,", "con pluma de cuervo y tinta de ceniza", "y una vista preciosa de la luna cálida."], ["Aquí todo es calma: las rosas no pinchan,", "los grillos cantan sin pedir nada;", "pero falta algo, algo importante:", "tu voz diciendo mi nombre en la madrugada."], ["Los fantasmas me preguntan por qué sonrío;", "les muestro tu foto, borrosa y torcida,", "y hasta ellos, que ya no tienen pecho,", "sienten que algo en el aire cobra vida."], ["No te asustes si el viento te susurra", "o si una vela se enciende sin motivo:", "soy yo, que cruzo la noche entera", "para decirte que en ti revivo."]], "pdf": "pdf/15-carta-de-amor-desde-el-cementerio.pdf", "descarga": "15 - Carta de amor desde el cementerio.pdf"}, {"n": "16", "titulo": "Doce campanadas contigo", "estrofas": [["El reloj de la torre se detuvo", "a las doce, cuando llegaste tú;", "las agujas, cansadas de correr,", "se sentaron a mirar tu luz."], ["Dicen que el tiempo no espera a nadie,", "pero esta noche hizo una excepción:", "se quitó el sombrero, pidió una copa", "y brindó por nuestra canción."], ["Doce campanadas, doce deseos,", "y el mío siempre el mismo:", "que no se acabe la noche", "ni se rompa este hechizo."], ["Y si el reloj se echa a andar de nuevo,", "que corra con calma y con tino:", "que cada minuto que nos regale", "sea otro paso del mismo camino."]], "pdf": "pdf/16-doce-campanadas-contigo.pdf", "descarga": "16 - Doce campanadas contigo.pdf"}, {"n": "17", "titulo": "El hechizo de la bruja", "estrofas": [["Una bruja mezcló en su caldero", "tres lágrimas, un hueso y un trueno,", "para hacer una poción de olvido", "y que se le pasara el desvelo."], ["Pero al probarla, la poción sabía", "a tu risa, a tus manos, a tu voz;", "y el humo, que debía borrarte,", "dibujó tu cara en el vapor."], ["Probó con polvo de luna, ala de murciélago,", "una pluma de cuervo, un poco de miel;", "y cada intento daba el mismo resultado:", "un amor más hondo, más fuerte, más fiel."], ["Cansada, tiró el caldero y las recetas,", "se sentó junto al fuego a pensar,", "y entendió que hay hechizos que no se rompen:", "solo se aprende a vivir con ellos… y a amar."]], "pdf": "pdf/17-el-hechizo-de-la-bruja.pdf", "descarga": "17 - El hechizo de la bruja.pdf"}, {"n": "18", "titulo": "El árbol de los dos nombres", "estrofas": [["En un árbol torcido, de ramas oscuras,", "grabé dos nombres con una navaja:", "el tuyo y el mío, uno sobre el otro,", "como quien duerme cuando ya no hay batalla."], ["Pasaron los inviernos, pasó la tormenta,", "cayeron mil hojas, cayó el cielo entero;", "y el árbol, que sabe de raíces y tiempo,", "guardó los dos nombres, firme y sincero."], ["Las letras crecieron con la corteza,", "se hicieron enormes, se hicieron cicatriz;", "y hoy nadie sabe dónde acaba tu nombre", "ni dónde empieza el mío: es la misma raíz."], ["Si algún día lo cortan, que lo hagan despacio,", "y que usen su madera para hacernos un hogar:", "con un techo de ramas y una puerta torcida", "y dos nombres tallados para siempre en el lugar."]], "pdf": "pdf/18-el-arbol-de-los-dos-nombres.pdf", "descarga": "18 - El árbol de los dos nombres.pdf"}, {"n": "19", "titulo": "Hasta que la luna se canse", "estrofas": [["Te querré hasta que la luna se canse", "de dar vueltas alrededor del mar;", "hasta que los cuervos aprendan a cantar", "y los muertos se pongan a bailar."], ["Te querré hasta que el tiempo se olvide", "de sus agujas, su arena y su ley;", "hasta que las estrellas se apaguen", "y se enciendan de nuevo, otra vez."], ["Te querré en lo claro y en lo oscuro,", "en lo bello y en lo extraño;", "con tus huecos, tus miedos, tus rarezas,", "con todo lo que eres, sin engaño."], ["Y cuando ya no queden noches", "ni lunas, ni cuervos, ni sal,", "buscaré tu mano entre la nada", "y la tomaré, y nada más."]], "pdf": "pdf/19-hasta-que-la-luna-se-canse.pdf", "descarga": "19 - Hasta que la luna se canse.pdf"}, {"n": "20", "titulo": "¡Feliz cumpleaños!", "estrofas": [["Hoy la luna se puso su mejor sombrero,", "los gatitos de colores ensayaron su mejor canción", "y hasta el viejo reloj de la torre se detuvo", "para que este día te durara un poco más."], ["Que el nuevo año te encuentre con los bolsillos", "llenos de sueños, risas y estrellas por estrenar;", "que nunca te falten un pastel, una vela", "ni alguien que te quiera tal como eres."], ["Porque lo raro de ti es tu magia,", "lo distinto, tu mejor suerte,", "y el mundo sería mucho menos hermoso", "sin tu manera de ser tan tú."], ["Gracias por existir.", "¡Muchas felicidades en tu cumpleaños corazón!"]], "pdf": "pdf/20-feliz-cumpleanos.pdf", "descarga": "20 - Felicitaciones de cumpleaños.pdf"}];
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function lineas(p, arr) { arr.forEach(function (l, j) { if (j) p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode(l)); }); }
+var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- personalización ---------- */
+if (CONFIG.para) { $('#paraIntro').textContent = 'Para ' + CONFIG.para; $('#paraMain').textContent = 'Para ' + CONFIG.para; }
+if (CONFIG.firma) { $('#firma').textContent = 'Con cariño, ' + CONFIG.firma; }
+
+/* ---------- estrellitas del fondo ---------- */
+(function () {
+  var cielo = $('#cielo');
+  for (var i = 0; i < 26; i++) {
+    var s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use'), z = 6 + Math.random() * 12;
+    s.setAttribute('viewBox', '-10 -10 20 20'); u.setAttribute('href', '#estrella'); s.appendChild(u);
+    s.style.cssText = 'left:' + (Math.random() * 98).toFixed(1) + '%;top:' + (Math.random() * 96).toFixed(1) + '%;width:' + z.toFixed(1) +
+      'px;height:' + z.toFixed(1) + 'px;animation-delay:' + (Math.random() * 5).toFixed(2) + 's;animation-duration:' + (3 + Math.random() * 4).toFixed(2) + 's';
+    cielo.appendChild(s);
+  }
+})();
+
+/* ---------- felicitación (poema 20) ---------- */
+var MSG = POEMAS[POEMAS.length - 1];
+MSG.estrofas.forEach(function (ls, i) {
+  var p = el('p', 'estrofa' + (i === MSG.estrofas.length - 1 ? ' cierre' : ''));
+  lineas(p, ls); $('#carta').appendChild(p);
+});
+
+/* ---------- tarjetas ---------- */
+var rejilla = $('#rejilla');
+POEMAS.forEach(function (p, i) {
+  var li = el('li', 'tarjeta' + (i === POEMAS.length - 1 ? ' especial' : ''));
+  li.appendChild(el('span', 'num', p.n));
+  li.appendChild(el('h3', '', p.titulo));
+  li.appendChild(el('p', 'extracto', p.estrofas[0][0] + '…'));
+  var ac = el('div', 'acciones');
+  var leer = el('button', 'btn', 'Leer'); leer.type = 'button';
+  leer.addEventListener('click', function () { abrirVisor(i, leer); });
+  var pdf = el('a', 'btn fill', 'PDF'); pdf.href = p.pdf; pdf.setAttribute('download', p.descarga);
+  pdf.setAttribute('aria-label', 'Descargar PDF: ' + p.titulo);
+  ac.appendChild(leer); ac.appendChild(pdf); li.appendChild(ac); rejilla.appendChild(li);
+});
+
+/* ---------- lector ---------- */
+var visor = $('#visor'), hoja = $('#hoja'), actual = 0, foco = null;
+function mostrar(i) {
+  actual = (i + POEMAS.length) % POEMAS.length;
+  var p = POEMAS[actual], t = $('#vTexto');
+  $('#vTitulo').textContent = p.titulo; t.textContent = '';
+  p.estrofas.forEach(function (ls) { var e = el('p', 'estrofa'); lineas(e, ls); t.appendChild(e); });
+  $('#vCuenta').textContent = (actual + 1) + ' de ' + POEMAS.length;
+  var a = $('#vPdf'); a.href = p.pdf; a.setAttribute('download', p.descarga);
+  hoja.scrollTop = 0;
+}
+function abrirVisor(i, origen) {
+  foco = origen || document.activeElement; mostrar(i);
+  visor.classList.add('abierto'); visor.setAttribute('aria-hidden', 'false');
+  $('#principal').inert = true; document.body.style.overflow = 'hidden';
+  $('#vCerrar').focus();
+}
+function cerrarVisor() {
+  visor.classList.remove('abierto'); visor.setAttribute('aria-hidden', 'true');
+  $('#principal').inert = false; document.body.style.overflow = '';
+  if (foco && foco.focus) foco.focus();
+}
+$('#vCerrar').addEventListener('click', cerrarVisor);
+$('#vPrev').addEventListener('click', function () { mostrar(actual - 1); });
+$('#vNext').addEventListener('click', function () { mostrar(actual + 1); });
+visor.addEventListener('click', function (e) { if (e.target === visor) cerrarVisor(); });
+document.addEventListener('keydown', function (e) {
+  if (!visor.classList.contains('abierto')) return;
+  if (e.key === 'Escape') cerrarVisor();
+  else if (e.key === 'ArrowLeft') mostrar(actual - 1);
+  else if (e.key === 'ArrowRight') mostrar(actual + 1);
+  else if (e.key === 'Tab') {
+    var f = hoja.querySelectorAll('button,a[href]'), a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  }
+});
+
+/* ---------- música ----------
+   Si en esta misma carpeta hay un archivo "musica.mp3", se usa ese.
+   Si no, suena "Cumpleaños feliz" (melodía tradicional) sintetizada como cajita de música. */
+var Musica = (function () {
+  var N = [ /* [nota MIDI, tiempos] */
+    [62,.75],[62,.25],[64,1],[62,1],[67,1],[66,2],
+    [62,.75],[62,.25],[64,1],[62,1],[69,1],[67,2],
+    [62,.75],[62,.25],[74,1],[71,1],[67,1],[66,1],[64,1],
+    [72,.75],[72,.25],[71,1],[67,1],[69,1],[67,3]
+  ];
+  var BEAT = .56, SUBE = 12, PAUSA = 2.4;
+  var ctx = null, master = null, siguiente = 0, tic = null, quiere = false, modo = '', hayArchivo = false;
+
+  var probe = new Audio(); probe.preload = 'metadata'; probe.loop = true;   /* solo lee los datos del archivo; la canción se descarga al tocar "Abrir" */
+  probe.addEventListener('loadedmetadata', function () {
+    hayArchivo = true;
+    if (quiere && modo === 'sintetica') { callar(); sonar(); }              /* el archivo llegó justo después del toque */
+  });
+  probe.addEventListener('error', function () { hayArchivo = false; });
+  probe.src = 'musica.mp3';
+
+  function nota(m, t, d) {
+    var f = 440 * Math.pow(2, (m + SUBE - 69) / 12);
+    var g = ctx.createGain(), g2 = ctx.createGain(), o1 = ctx.createOscillator(), o2 = ctx.createOscillator();
+    o1.type = 'sine'; o2.type = 'triangle'; o1.frequency.value = f; o2.frequency.value = f * 2; g2.gain.value = .18;
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+    var fin = t + Math.max(d * BEAT * 1.8, 1.1);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.34, t + .012); g.gain.exponentialRampToValueAtTime(.0001, fin);
+    o1.start(t); o2.start(t); o1.stop(fin + .05); o2.stop(fin + .05);
+  }
+  function pasada() { var t = siguiente; N.forEach(function (n) { nota(n[0], t, n[1]); t += n[1] * BEAT; }); siguiente = t + PAUSA; }
+  function sintetica() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = .55;
+      var d = ctx.createDelay(); d.delayTime.value = .27; var fb = ctx.createGain(); fb.gain.value = .3;
+      master.connect(ctx.destination); master.connect(d); d.connect(fb); fb.connect(d); d.connect(ctx.destination);
+      siguiente = ctx.currentTime + .15;
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    if (!tic) { pasada(); tic = setInterval(function () { if (ctx.state === 'running' && siguiente - ctx.currentTime < 4) pasada(); }, 400); }
+  }
+  function sonar() {
+    if (hayArchivo) { modo = 'archivo'; var r = probe.play(); if (r && r.catch) r.catch(function () { modo = 'sintetica'; sintetica(); }); }
+    else { modo = 'sintetica'; sintetica(); }
+  }
+  function callar() { if (modo === 'archivo') probe.pause(); if (ctx) ctx.suspend(); }
+  document.addEventListener('visibilitychange', function () { if (!quiere) return; if (document.hidden) callar(); else sonar(); });
+  return {
+    encender: function () { quiere = true; sonar(); },
+    apagar: function () { quiere = false; callar(); },
+    activa: function () { return quiere; }
+  };
+})();
+
+var btnM = $('#btnMusica');
+btnM.addEventListener('click', function () {
+  if (Musica.activa()) Musica.apagar(); else Musica.encender();
+  var on = Musica.activa();
+  btnM.setAttribute('aria-pressed', String(on));
+  btnM.setAttribute('aria-label', on ? 'Silenciar la música' : 'Activar la música');
+});
+
+/* ---------- confeti ---------- */
+function confeti() {
+  if (reducir) return;
+  var cols = ['#7a2434', '#241b20', '#a98446'];
+  for (var i = 0; i < 34; i++) {
+    var c = el('i', 'conf'), s = 8 + Math.random() * 10;
+    c.style.cssText = 'left:' + (Math.random() * 100).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;background:' + cols[i % 3] +
+      ';--t:' + (5 + Math.random() * 6).toFixed(1) + 's;--dx:' + ((Math.random() - .5) * 160).toFixed(0) + 'px;animation-delay:' + (Math.random() * 2.4).toFixed(2) + 's';
+    document.body.appendChild(c);
+    setTimeout(function (n) { return function () { n.remove(); }; }(c), 14000);
+  }
+}
+
+/* ---------- abrir el regalo ---------- */
+$('#btnAbrir').addEventListener('click', function () {
+  Musica.encender();                                  /* dentro del toque: los navegadores lo exigen */
+  btnM.hidden = false;
+  $('#intro').classList.add('fuera');
+  var m = $('#principal'); m.hidden = false; m.classList.add('visible');
+  setTimeout(function () { $('#intro').hidden = true; }, 900);
+  window.scrollTo(0, 0);
+  $('#tituloPrincipal').focus({ preventScroll: true });
+  confeti();
+});
+})();
+</script>
+</body>
+</html>
